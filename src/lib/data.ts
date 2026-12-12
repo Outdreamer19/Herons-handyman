@@ -22,8 +22,8 @@ export const site = {
   hoursShort: "Mon – Fri, 9:00 – 17:00",
   location: "Serving homes across the local area",
   owner: {
-    name: "Marcus Reyes",
-    title: "Owner & Lead Handyman",
+    name: "Jhal Heron",
+    title: "Owner",
     image: "/images/about-owner.jpg",
   },
 };
@@ -193,7 +193,6 @@ export interface TeamMember {
 }
 
 export const team: TeamMember[] = [
-  { name: "Marcus Reyes", role: "Lead Handyman", image: "/images/team-1.jpg" },
   { name: "Jasmine Carter", role: "Project Coordinator", image: "/images/team-2.jpg" },
   { name: "Daniel Cole", role: "Carpentry Specialist", image: "/images/team-3.jpg" },
   { name: "Priya Nair", role: "Customer Care Lead", image: "/images/team-4.jpg" },

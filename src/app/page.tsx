@@ -2,7 +2,6 @@ import { HomeAnimations } from "@/components/home-animations";
 import { Nav } from "@/components/sections/nav";
 import { Hero } from "@/components/sections/hero";
 import { TrustBar } from "@/components/sections/trust-bar";
-import { StatsBand } from "@/components/sections/stats-band";
 import { Services } from "@/components/sections/services";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -20,7 +19,6 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <TrustBar />
-        <StatsBand />
         <Services />
         <WhyChooseUs />
         <Testimonials />

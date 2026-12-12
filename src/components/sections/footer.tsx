@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Bird, Phone, Mail, MapPin, Clock3 } from "lucide-react";
 import { navLinks, site } from "@/lib/data";
-import { FacebookIcon, InstagramIcon, XIcon } from "@/components/social-icons";
 
 export function Footer() {
   return (
@@ -62,32 +61,6 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white">Social Links</h3>
-            <div className="mt-4 flex gap-3">
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-navy"
-              >
-                <FacebookIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-navy"
-              >
-                <InstagramIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="X (Twitter)"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-navy"
-              >
-                <XIcon className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
         </div>
 
         <p className="py-8 text-center text-xs text-white/50">

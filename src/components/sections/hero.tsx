@@ -6,8 +6,6 @@ import { site } from "@/lib/data";
 function JobsCard({ className }: { className?: string }) {
   return (
     <div className={className}>
-      <p className="font-display text-2xl leading-none md:text-5xl">100+</p>
-      <p className="mt-1 text-[11px] font-medium md:mt-2 md:text-base">Jobs Completed</p>
       <div className="mt-1.5 h-px bg-slate-200 md:mt-3" />
       <p className="mt-1.5 text-[10px] text-slate-600 md:mt-3 md:text-sm">{site.hoursShort}</p>
       <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold md:mt-4 md:gap-2 md:text-sm">
