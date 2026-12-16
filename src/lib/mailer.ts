@@ -6,19 +6,31 @@ type SendEmailInput = {
 
 type SendResult = { ok: true; delivered: boolean } | { ok: false; error: string };
 
-// No RESEND_API_KEY configured (e.g. local dev): log instead of sending so the
-// UI still has a real success/failure path to show during testing.
+// `next dev` sets this to "development"; Vercel sets "production" for both
+// production and preview builds. Only real local dev gets the log-only path.
+const isLocalDev = process.env.NODE_ENV === "development";
+const DEV_FALLBACK_FROM = "Herons Handy Service <onboarding@resend.dev>";
+
 export async function sendOwnerEmail(input: SendEmailInput): Promise<SendResult> {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM || "Herons Handy Service <onboarding@resend.dev>";
+  const from = process.env.RESEND_FROM || (isLocalDev ? DEV_FALLBACK_FROM : undefined);
   const to = process.env.CONTACT_RECIPIENT_EMAIL || "info@quantaradigital.co.uk";
 
   if (!apiKey) {
-    console.warn("[mailer] RESEND_API_KEY not set, logging enquiry instead of sending", {
-      to,
-      subject: input.subject,
-    });
-    return { ok: true, delivered: false };
+    if (isLocalDev) {
+      console.warn("[mailer] RESEND_API_KEY not set, logging enquiry instead of sending", {
+        to,
+        subject: input.subject,
+      });
+      return { ok: true, delivered: false };
+    }
+    console.error("[mailer] RESEND_API_KEY missing outside local dev, refusing to fake success");
+    return { ok: false, error: "missing_api_key" };
+  }
+
+  if (!from) {
+    console.error("[mailer] RESEND_FROM missing outside local dev, refusing to fake success");
+    return { ok: false, error: "missing_from_address" };
   }
 
   try {
