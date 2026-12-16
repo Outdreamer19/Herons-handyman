@@ -1,16 +1,32 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/lib/data";
 
-export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+type Status = "idle" | "submitting" | "success" | "error";
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+export function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setStatus("submitting");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const res = await fetch("/api/contact", { method: "POST", body: formData });
+      if (!res.ok) throw new Error("request failed");
+      const data = (await res.json()) as { ok: boolean };
+      if (!data.ok) throw new Error("not ok");
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -35,19 +51,13 @@ export function ContactForm() {
               </a>
             </p>
             <p>
-              <span className="font-semibold text-navy">Email:</span>{" "}
-              <a href={`mailto:${site.email}`} className="transition-colors hover:text-blue">
-                {site.email}
-              </a>
-            </p>
-            <p>
               <span className="font-semibold text-navy">Hours:</span> {site.hours}
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          {submitted ? (
+          {status === "success" ? (
             <div className="rounded-3xl border border-sky/40 bg-mint p-8 text-center sm:p-10">
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue/15 text-blue">
                 <CheckCircle2 className="h-7 w-7" />
@@ -58,7 +68,7 @@ export function ContactForm() {
               </p>
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={() => setStatus("idle")}
                 className="mt-6 rounded-full border border-navy/15 bg-white px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-blue hover:text-blue"
               >
                 Send Another Message
@@ -69,6 +79,13 @@ export function ContactForm() {
               onSubmit={onSubmit}
               className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8"
             >
+              <div aria-hidden="true" className="absolute h-0 w-0 overflow-hidden opacity-0">
+                <label>
+                  Company
+                  <input tabIndex={-1} autoComplete="off" name="company" type="text" />
+                </label>
+              </div>
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-sm font-medium text-navy">
                   Name
@@ -120,11 +137,25 @@ export function ContactForm() {
                 />
               </label>
 
+              {status === "error" && (
+                <div className="mt-5 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <p>
+                    Sorry, your message couldn&apos;t be sent. Please try again, or call{" "}
+                    <a href={site.phoneHref} className="font-semibold underline">
+                      {site.phone}
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="mt-6 inline-flex rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-[#f8b63a]"
+                disabled={status === "submitting"}
+                className="mt-6 inline-flex rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy transition-colors hover:bg-[#f8b63a] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
+                {status === "submitting" ? "Sending..." : "Send Message"}
               </button>
             </form>
           )}

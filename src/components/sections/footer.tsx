@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bird, Phone, Mail, MapPin, Clock3 } from "lucide-react";
+import { Bird, Phone, MapPin, Clock3 } from "lucide-react";
 import { navLinks, site } from "@/lib/data";
 
 export function Footer() {
@@ -47,9 +47,6 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-gold" /> {site.phone}
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-gold" /> {site.email}
               </li>
               <li className="flex items-center gap-2">
                 <Clock3 className="h-4 w-4 text-gold" /> {site.hours}

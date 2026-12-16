@@ -17,7 +17,6 @@ export const site = {
   tagline: "Trusted Local Handyman",
   phone: "07943 281881",
   phoneHref: "tel:+447943281881",
-  email: "hello@heronshandyservice.com",
   hours: "Monday – Friday, 9:00 – 17:00",
   hoursShort: "Mon – Fri, 9:00 – 17:00",
   location: "Serving homes across the local area",
